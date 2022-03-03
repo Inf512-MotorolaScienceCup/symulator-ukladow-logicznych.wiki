@@ -12,6 +12,8 @@ W niej są sprawdzane:
   - czy są tworzone albo niszczone połączenia
     ![tworzenie i niszczenie połączeń](./img/connections.gif)
 
+---
+
 ```cpp
 void Symulator::Update() {
     if (state == State::ACTIVE) {
