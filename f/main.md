@@ -11,4 +11,4 @@ int main() {
 
 ---
 
-Pierwsza linijka funkcji odpowiada za ustawienie przestrzeni nazw, a druga za uruchomienie funkcji odpowiadającej za działanie programu, a o której możecie poczytać więcej [tutaj](./f/MainLoop.md)
+Pierwsza linijka funkcji odpowiada za ustawienie przestrzeni nazw, a druga za uruchomienie funkcji odpowiadającej za działanie programu, a o której możecie poczytać więcej [tutaj](./MainLoop)
