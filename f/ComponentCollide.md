@@ -13,7 +13,7 @@ bool Symulator::ComponentCollide(Component* comp) {
     if (CheckCollisionRecs(comp->rect, {40, (float)GetScreenHeight() - 40, (float)GetScreenWidth() - 2 * 40, 40}))
         return true;
 
-    for (auto& g : comps) {
+    for (auto& g : block->comps) {
         if (g != comp) {
             if (CheckCollisionRecs(g->rect, comp->rect))
                 return true;
