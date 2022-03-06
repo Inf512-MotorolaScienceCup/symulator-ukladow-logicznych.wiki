@@ -2,7 +2,7 @@
 
 ```cpp
 void Symulator::DrawComponents() {
-    for (auto &comp : comps) {
+    for (auto &comp : block->comps) {
         comp->Draw();
     }
 }
