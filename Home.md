@@ -14,6 +14,21 @@ Zdecydowaliśmy się na zastosowanie biblioteki w języku C o nazwie „raylib�
 
 W głównym katalogu gry znajdują się:
 
+```sh
+symulator-ukladow-logicznych
+├── CMakeLists.txt
+├── LICENSE
+├── README.md
+├── Symulator.cpp
+├── Symulator.h
+├── build.bat
+├── raylib
+│   ├── LICENSE
+│   ├── include
+│   └── lib
+└── res
+    └── Fredoka-SemiBold.ttf
+```
 
 ### Tutorial
 Po wyborze nazwy tworzonego projektu użytkownik ma do dyspozycji jedynie bramkę AND oraz NOT (umożliwiają one utworzenie wszystkich pozostałych). Może on jednak dodawać bloki i korzystać z nich w dalszych działaniach. 
