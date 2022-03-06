@@ -13,3 +13,9 @@ Zdecydowaliśmy się na zastosowanie biblioteki c++ o nazwie „raylib” (oficj
 ### Zawartość katalogów gry
 
 W głównym katalogu gry znajdują się:
+bla bla bla
+
+### Tutorial
+Po wyborze nazwy tworzonego projektu użytkownik ma do dyspozycji jedynie bramkę AND oraz NOT (umożliwiają one utworzenie wszystkich pozostałych) może on jednak dodawać obiekty i korzystać z nich w dalszych działaniach. 
+Oby dodać obiekt do obszaru roboczego należy najechać na niego kursorem i przeciągnąć na pożądane miejsce, w ten sam sposób można również przemieszczać obiekty po obszarze roboczym. Do łączenia ze sobą wejść oraz wyjść konkretnych obiektów należy najechać na kuleczkę reprezentującą wejście bądź wyjście, nacisnąć LPM i puścić na kuleczce, z którą chcemy stworzyć połączenie. Do wyboru wartości logicznej wejściowej oraz wyświetlenia wartości wyjściowej używane są obiekty koloru szarego. W przypadku tych, które posiadają więcej niż jedno wyjście należy nacisnąć PPM z myszką nakierowaną na konkretną kuleczkę w celu zmiany jej stanu logicznego, jeżeli jednak wybierzemy obiekt wejściowy pojedynczy możemy nacisnąć PPM na jego całej powierzchni. Dodawaniem obiektu odbywa się poprzez naciśniecie przycisku „Create”, dla odróżnienia od siebie danych obiektów można każdemu nadać indywidualny kolor oraz nazwę. Tak utworzoną bramkę można wykorzystywać tak samo jak dane na początku AND oraz NOT. Po zakończonej pracy należy zapisać swój projekt przyciskiem „Save”. W przypadku gdy wykonamy niechciane połączenie należy należ zastosować kombinację ctrl+LPM w miejscu jednej z kuleczek połączonych niechcianym połączniem. Tego samego skrótu można użyć w momencie pozbywania się niechcianego obiektu z obszaru roboczego. Gdy chcemy wyczyścić obszar roboczy należy użyć przycisku „Clear”.
+
