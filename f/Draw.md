@@ -19,9 +19,16 @@ void Symulator::Draw() {
         if (blockDialog.type == Dialog::Type::CREATE_BLOCK) {
             blockDialog.Draw();
         } else {
-            DrawPanel();            DrawConnections();
+            DrawPanel();
+            DrawConnections();
             DrawComponents();
-            DrawText("Symulator v 1.0", GetScreenWidth() - 100, GetScreenHeight() - 20, 10, RAYWHITE);
+            int width = GetScreenWidth();
+            if (width > 775) {
+                int heigth = GetScreenHeight();
+                DrawTextEx(font, "LMB + Ctrl: Delete", { width - 150.0f, heigth - 35.0f }, 15, 1, RAYWHITE);
+                DrawTextEx(font, "RMB: Change value", { width - 300.0f, heigth - 35.0f }, 15, 1, RAYWHITE);
+                DrawTextEx(font, "Mouse + Shitf: Look into block", { width - 300.0f, heigth - 20.0f }, 15, 1, RAYWHITE);
+            }
         }
     }
 
