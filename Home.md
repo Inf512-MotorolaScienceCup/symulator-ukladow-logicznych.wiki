@@ -13,7 +13,7 @@ Zdecydowaliśmy się na zastosowanie biblioteki w języku C o nazwie „raylib�
 ### Zawartość katalogów gry
 
 W głównym katalogu gry znajdują się:
-bla bla bla
+
 
 ### Tutorial
 Po wyborze nazwy tworzonego projektu użytkownik ma do dyspozycji jedynie bramkę AND oraz NOT (umożliwiają one utworzenie wszystkich pozostałych). Może on jednak dodawać bloki i korzystać z nich w dalszych działaniach. 
