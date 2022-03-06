@@ -6,27 +6,24 @@ Funkcja	przekształca zmienne odpowiadające za stan i położenie obiektów na 
 
 ```cpp
 void Symulator::WriteProjectData(std::ofstream& s) {
-    size_t size = compMenu.size();
-    // FIXME: It will change!!!
-    Write(s, &size);
-    for (size_t i = 8; i < size; i++)
-        compMenu[i]->Save(s);
-
-    size = comps.size();
-    Write(s, &size);
-    for (int i = 0; i < comps.size(); i++)
-        comps[i]->Save(s);
-
-    size = connections.size();
-    Write(s, &size);
-    for (auto& connection : connections) {
-        CompIdx idxStart = GetComponentIdx(connections, comps, connection->start);
-        Write(s, &idxStart);
-        CompIdx idxEnd = GetComponentIdx(connections, comps, connection->end);
-        Write(s, &idxEnd);
-    }
-
     Write(s, &compMenuNextX);
-    Write(s, &numBlocks);
+    size_t size = compMenu.size() - numStdMenuElems /* AND, NOT ... */;
+    Write(s, &size);
+    for (size_t i = 0; i < size; i++)
+        compMenu[numStdMenuElems + i]->Save(s);
+
+    size = block->comps.size();
+    Write(s, &size);
+
+    for (auto& comp : block->comps)
+        comp->Save(s);
+
+    size = block->connections.size();
+    Write(s, &size);
+
+    for (auto& connection : block->connections) {
+        Write(s, connection->start, block->connections, block->comps);
+        Write(s, connection->end, block->connections, block->comps);
+    }
 }
 ```
