@@ -2,6 +2,8 @@
 
 ```cpp
 void Symulator::MoveComponentMenu(float delta) {
+    menuDelta += delta;
+
     float minX = 20;
     float maxX = GetScreenWidth();
     if (delta < 0) {
