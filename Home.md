@@ -25,8 +25,9 @@ Oby dodać blok do obszaru roboczego należy najechać na niego kursorem i przec
 Naciśnięcie Shift i najechanie na bloczek powoduje wyświetlenie jego zawartości.
 
 ![sul2](https://user-images.githubusercontent.com/83342555/156943162-01bbc252-f5e6-4ad9-b630-f83ca029082d.gif)
-<br><hr><br>
+<br><hr>
 
 Aplikacja umożliwia zapisywanie i otwieranie projektów w podany poniżej sposób.
+<br>
 ![sul3](https://user-images.githubusercontent.com/83342555/156943167-84bcf461-234f-42dc-99e1-07fddf804ce1.gif)
 
