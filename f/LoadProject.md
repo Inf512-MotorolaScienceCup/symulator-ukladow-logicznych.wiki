@@ -6,21 +6,14 @@ Funkcja `LoadProject` odpowiada za, jakżeby inaczej, ładowanie projektu z plik
 ---
 
 ```cpp
-void Symulator::LoadProject(const char* fileName) {
-    if (!DirectoryExists("projects")) {
-        printf("No projects");
-    } else {
-        std::ifstream loadFile(fileName, std::ios_base::binary);
-        if (loadFile.is_open()) {
-            ReadProjectData(loadFile);
+void Symulator::LoadProject() {
+    ClearProject();
+    std::ifstream loadFile(name, std::ios_base::binary);
+    if (loadFile.is_open()) {
+        ReadProjectData(loadFile);
 
-            loadFile.close();
-            printf("Load complete\n");
-            state = State::ACTIVE;
-        }
-        else {
-            printf("Unable to open file");
-        }
+        loadFile.close();
+        state = State::ACTIVE;
     }
 }
 ```
