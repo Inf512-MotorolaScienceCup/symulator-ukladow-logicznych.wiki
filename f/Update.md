@@ -26,6 +26,14 @@ void Symulator::Update() {
             MoveComponentMenu(-5.0);
         }
 
+        if (IsKeyDown(KEY_LEFT_SHIFT)) {
+            Component *comp = CheckComponentMenu(pos);
+            if (comp && comp->type == Component::Type::BLOCK) {
+                block = static_cast<Block*>(comp);
+            }
+        } else {
+            block = &mainBlock;
+        }
         if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) {
             if (IsKeyDown(KEY_LEFT_CONTROL)) {
                 Connector *conn = CheckComponentEndpoints(pos);
@@ -44,19 +52,18 @@ void Symulator::Update() {
             if (menu) {
                 switch (menu->option) {
                 case MenuOption::CREATE:
-                    printf("Create selected\n");
                     blockDialog.Show(Dialog::Type::CREATE_BLOCK);
                     break;
                 case MenuOption::SAVE:
-                    printf("Save selected\n");
-                    SaveProject(name);
+                    SaveProject();
                     break;
                 case MenuOption::CLEAR:
-                    printf("Clear selected\n");
                     DeleteAll();
                     break;
-                case MenuOption::OPTIONS:
-                    printf("Options selected\n");
+                case MenuOption::CLOSE:
+                    ClearProject();
+                    name.clear();
+                    state = State::MENU;
                     break;
                 }
             }
@@ -66,10 +73,19 @@ void Symulator::Update() {
             Component *in = CheckInputs(pos);
             if (in && in->type == Component::Type::INPUT1) {
                 in->outConns[0].value = !in->outConns[0].value;
-            } else {
+            } else if (in && (in->type != Component::Type::INPUT1)) {
                 Connector *conn = CheckInputConnectors(pos);
-                if (conn)
+                if (conn) {
                     conn->value = !conn->value;
+                } else {
+                    InputBlock* ib = static_cast<InputBlock*>(in);
+                    ib->isSigned = !ib->isSigned;
+                }
+            } else if (Component* out = CheckOutputs(pos)) {
+                if (out->type != Component::Type::OUTPUT1) {
+                    OutputBlock* ob = static_cast<OutputBlock*>(out);
+                    ob->isSigned = !ob->isSigned;
+                }
             }
         }
 
@@ -79,21 +95,15 @@ void Symulator::Update() {
             Component *comp = CheckComponentMenu(pos);
             if (comp) {
                 movingComp = Component::Clone(comp);
-                comps.push_back(movingComp);
+                block->comps.push_back(movingComp);
                 state = State::GATE_MOVING;
-
-                printf("%s\n", movingComp->text.c_str());
             } else if ((comp = CheckComponents(pos)) != nullptr) {
                 lineStart = comp->CheckEndpoints(pos);
                 if (lineStart) {
                     state = State::LINE_DRAWING;
-
-                    printf("Line start\n");
                 } else {
                     movingComp = comp;
                     state = State::GATE_MOVING;
-
-                    printf("%s\n", movingComp->text.c_str());
                 }
             }
         }
@@ -109,7 +119,7 @@ void Symulator::Update() {
                     movingComp->Move(delta);
                     movingComp->collide = false;
                 } else {
-                    comps.erase(std::remove(comps.begin(), comps.end(), movingComp), comps.end());
+                    block->comps.erase(std::remove(block->comps.begin(), block->comps.end(), movingComp), block->comps.end());
                     delete movingComp;
                 }
             }
@@ -117,8 +127,6 @@ void Symulator::Update() {
             movingComp->prevPos.x = movingComp->rect.x;
             movingComp->prevPos.y = movingComp->rect.y;
             movingComp = nullptr;
-
-            printf("Gate DROPPED\n");
         }
     } else if (state == State::LINE_DRAWING) {
         Vector2 pos = GetMousePosition();
@@ -127,10 +135,9 @@ void Symulator::Update() {
         } else {
             Connector* conn = CheckComponentEndpoints(pos);
             if (conn) {
-                AddConnection(connections, lineStart, conn);
+                AddConnection(block->connections, lineStart, conn);
             }
             state = State::ACTIVE;
-            printf("Line finished\n");
         }
     } else if (state == State::MENU && blockDialog.type == Dialog::Type::NONE) {
         if (IsMouseButtonReleased(MOUSE_LEFT_BUTTON)) {
@@ -139,20 +146,17 @@ void Symulator::Update() {
             if (menu) {
                 switch (menu->option) {
                 case MenuOption::NEW:
-                    printf("New selected\n");
                     blockDialog.Show(Dialog::Type::NEW);
                     break;
                 case MenuOption::LOAD:
-                    printf("Load selected\n");
                     blockDialog.Show(Dialog::Type::LOAD);
                     break;
                 }
             }
         }
         mainMenu.Update();
-        
     }
-    UpdateConnections(comps, connections);
+    UpdateConnections(block->comps, block->connections);
     menu.Update();
 }
 ``` 
