@@ -11,6 +11,6 @@ void Symulator::DeleteComponent(Component* comp) {
         DeleteConnection(&in);
     for (auto& out : comp->outConns)
         DeleteConnection(&out);
-    comps.erase(std::remove(comps.begin(), comps.end(), comp), comps.end());
+    block->comps.erase(std::remove(block->comps.begin(), block->comps.end(), comp), block->comps.end());
 }
 ```
