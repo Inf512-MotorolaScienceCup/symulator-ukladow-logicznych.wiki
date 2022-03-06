@@ -5,9 +5,13 @@ Podstawą działania programu jest funkcja o bardzo kreatywnej nazwie `MainLoop`
 ```cpp
 int Symulator::MainLoop()
 {
+    SetTraceLogLevel(LOG_NONE);
     InitWindow(800, 600, "Symulator");
     SetWindowState(FLAG_WINDOW_RESIZABLE);
     SetTargetFPS(60);
+
+    font = LoadFontEx("res/Fredoka-SemiBold.ttf", 40, 0, 0);
+    SetTextureFilter(font.texture, TEXTURE_FILTER_BILINEAR);
 
     CreateComponentMenu();
 
@@ -17,6 +21,7 @@ int Symulator::MainLoop()
         Draw();
     }
 
+    UnloadFont(font);
     CloseWindow();
     return 0;
 }
