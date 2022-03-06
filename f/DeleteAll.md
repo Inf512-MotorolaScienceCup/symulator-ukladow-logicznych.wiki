@@ -2,13 +2,13 @@
 
 ```cpp
 void Symulator::DeleteAll() {
-    for (auto &comp : comps) {
-        delete comp;
-    }
-    comps.clear();
-    for (auto &line : connections) {
+    for (auto &line : block->connections) {
         delete line;
     }
-    connections.clear();
+    block->connections.clear();
+    for (auto &comp : block->comps) {
+        delete comp;
+    }
+    block->comps.clear();
 }
 ```
