@@ -28,6 +28,6 @@ Naciśnięcie Shift i najechanie na bloczek powoduje wyświetlenie jego zawarto�
 <br><hr>
 
 Aplikacja umożliwia zapisywanie i otwieranie projektów w podany poniżej sposób.
-<br>
+<br><br>
 ![sul3](https://user-images.githubusercontent.com/83342555/156943167-84bcf461-234f-42dc-99e1-07fddf804ce1.gif)
 
