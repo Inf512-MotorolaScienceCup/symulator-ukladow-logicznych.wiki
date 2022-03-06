@@ -2,10 +2,10 @@
 
 ```cpp
 void Symulator::DeleteBlock(Block* comp) {
-    for (auto &in : comp->inputs)
+    for (auto &in : comp->inConns)
         DeleteConnection(&in);
-    for (auto &out : comp->outputs)
+    for (auto &out : comp->outConns)
         DeleteConnection(&out);
-    comps.erase(std::remove(comps.begin(), comps.end(), comp), comps.end());
+    block->comps.erase(std::remove(block->comps.begin(), block->comps.end(), comp), block->comps.end());
 }
 ```
