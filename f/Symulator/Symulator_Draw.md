@@ -1,6 +1,6 @@
 ## Wyświetlanie wszystkiego na ekranie
 
-Funkcja `Draw` odpowiada za rysowanie okna aplikacji i jego zawartości na ekranie albo dokładniej na sprawdzenie stanu okna i uruchomieniu właściwej mu funkcji. Zanim jednak to się wydarzy jest ustawiany kolor tła. Na przykład kiedy stan aplikacji odpowiada *MENU* i typ dialogu nie jest *NONE*, w takim wypadku uruchamiana jest funkcja [blockDialog.Draw](./blockDialog-Draw). Jeżeli zaś typ stanu dialogu jest *NONE* uruchamiane jest [mainMenu.Draw](./mainMenu-Draw).  
+Funkcja `Draw` odpowiada za rysowanie okna aplikacji i jego zawartości na ekranie albo dokładniej na sprawdzenie stanu okna i uruchomieniu właściwej mu funkcji. Zanim jednak to się wydarzy jest ustawiany kolor tła. Na przykład kiedy stan aplikacji odpowiada *MENU* i typ dialogu nie jest *NONE*, w takim wypadku uruchamiana jest funkcja [blockDialog.Draw](./Symulator_blockDialog-Draw). Jeżeli zaś typ stanu dialogu jest *NONE* uruchamiane jest [mainMenu.Draw](./Symulator_mainMenu-Draw).  
 
 ---
 
