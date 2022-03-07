@@ -1,4 +1,5 @@
 ### Warto zacząć od tego:
 
 - [Wprowadzenie](./Wprowadzenie)
-- [main](./main)
+- [Tutorial](./Tutorial)
+- [Funkcja *main*](./main)
