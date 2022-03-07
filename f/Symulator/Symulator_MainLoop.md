@@ -32,8 +32,8 @@ int Symulator::MainLoop()
 Składa się na nią pare elementów:
   - tworzenie i ustalanie rozmiaru okna
   - ustawienie celu odnośnie ilości wyświetlanych ramek na sekunde
-  - [funkcji](./CreateComponentMenu) odpowiadającej za tworzenie menu z bramkami i blokami
+  - [funkcji](./Symulator_CreateComponentMenu) odpowiadającej za tworzenie menu z bramkami i blokami
   - nieskończonej pętli (dopuki nie zostanie zamknięte okno), w której zawierają się:
-    - [funkcja Update](./Update), odpowiadająca za logike i działanie programu,
-    - [funkcja Draw](./Draw), odpowiadająca za rysowanie obrazu i wszelką oprawę wizualną,
+    - [funkcja Update](./Symulator_Update), odpowiadająca za logike i działanie programu,
+    - [funkcja Draw](./Symulator_Draw), odpowiadająca za rysowanie obrazu i wszelką oprawę wizualną,
   - zamykania okna i programu
